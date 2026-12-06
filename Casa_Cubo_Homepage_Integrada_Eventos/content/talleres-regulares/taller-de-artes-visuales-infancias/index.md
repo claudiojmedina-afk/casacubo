@@ -1,154 +1,223 @@
 ---
-title: Taller de Artes Visuales Infancias
+title: Taller de Artes Visuales para Infancias
 slug: artes-visuales-infancias
 status: publicado
+
 categories:
   - Artes Visuales
   - Infancias
+
 audience: 6 a 13 años
+
 schedule:
   - day: Martes
     time: 18 a 19:15 h
   - day: Martes (Biblioteca Florentino Ameghino)
-    time: 17:30 a 18:30
+    time: 17:30 a 18:30 h
   - day: Miércoles
     time: 18 a 19:15 h
   - day: Jueves
     time: 17:30 a 18:45 h
   - day: Sábados
     time: 14:30 a 15:45 h
+
 frequency: Semanal
 location: Casa Cubo
 price: 80000
+
 image: https://ik.imagekit.io/fo8ajuwvyo/taller-infancias.png
-excerpt: Formación artística con juego y creación.
+
+excerpt: >-
+  Clases de arte para niños y niñas en Monte Grande.
+  Una propuesta de formación artística que integra dibujo,
+  pintura, cerámica, juego y creatividad, con grupos reducidos
+  y acompañamiento personalizado.
+
 instructors:
   - name: Karin
   - name: Regi
   - name: Lu
+
 layout: taller-regular.njk
 permalink: /crear-nuevos-mundos/{{slug}}/
 tags: talleres_regulares
 ---
-> **El ciclo ya comenzó y los grupos se encuantran en actividad. Algunos espacios continúan abiertos para quienes deseen sumarse en esta etapa del año.**
 
-**Formación artística con juego y profundidad**
+> Consultanos por la disponibilidad de cupos, los horarios vigentes
+> y las próximas inscripciones.
 
-En Crear Nuevo Mundos entendemos el arte como una experiencia de exploración, sensibilidad y construcción personal.
+## Clases de arte para niños y niñas en Monte Grande
 
-El ciclo 2026 se organiza en ejes mensuales que funcionan como hilo conductor. Cada temática abre preguntas y propone desafíos creativos que se desarrollan a los largo del tiempo.
+En Crear Nuevos Mundos, el espacio creativo de Casa Cubo,
+entendemos el arte como una experiencia de exploración,
+sensibilidad y construcción personal.
 
-**Ejes y técnicas**
+Nuestro taller de Artes Visuales para Infancias está destinado
+a niños y niñas de 6 a 13 años, con propuestas adaptadas a sus
+edades, intereses y procesos de aprendizaje.
 
-Cada mes integra distintas técnicas -dibujo, pintura, cerámica y técnicas mixtas- permitiendo ampliar recursos, fortalecer habilidades y enriquecer la mirada.
+## Formación artística con juego y profundidad
 
-**Procesos creativos**
-
-Cada niño y niña investiga, experimenta, prueba materiales, combina ideas y construye su propio recorrido dentro de una propuesta común.
+El ciclo anual se organiza en ejes mensuales que funcionan
+como hilo conductor. Cada temática abre preguntas y propone
+desafíos creativos que se desarrollan a lo largo del tiempo.
 
 El juego es el punto de partida.
 La técnica y la reflexión acompañan el crecimiento.
 
-Quienes se incorporan durante el año se integran de manera progresiva, con acompañamiento para encontrar su propio recorrido dentro del grupo.
+### ¿Qué técnicas exploramos?
 
-**Muestra anual**
+- Dibujo.
+- Pintura.
+- Cerámica.
+- Técnicas mixtas.
+- Exploración de materiales.
+- Desarrollo de proyectos artísticos personales.
 
-El año culmina con una muestra donde los procesos y producciones encuentran un espacio de exhibición y celebración.
+Cada mes integra distintas técnicas que permiten ampliar
+recursos, fortalecer habilidades y enriquecer la mirada.
 
-**Acompañamiento y equipo docente**
+## Procesos creativos y expresión personal
 
-Un espacio cuidado y acompañado.
+Cada niño y niña investiga, experimenta, prueba materiales,
+combina ideas y construye su propio recorrido dentro de
+una propuesta común.
+
+Quienes se incorporan durante el año se integran de manera
+progresiva, con acompañamiento para encontrar su propio
+recorrido dentro del grupo.
+
+## Acompañamiento y equipo docente
 
 Cada turno cuenta con dos docentes en el aula.
 
-Esta organización nos permite sostener un seguimiento cercano de los procesos individuales, acompañar con mayor profundidad el desarrollo técnico y garantizar un clima de trabajo atento y respetuoso.
+Esta organización permite sostener un seguimiento cercano
+de los procesos individuales, acompañar con mayor profundidad
+el desarrollo técnico y favorecer un clima de trabajo
+atento y respetuoso.
 
-El trabajo en grupos reducidos favorece la concentración, el intercambio y la construcción colectiva. Esta estructura también nos permite recibir nuevas incorporaciones durante el ciclo, cuidando la integración de cada niño/a.
+Trabajamos con grupos reducidos y cupos limitados para
+favorecer:
 
-**Mirada psicopedagógica**
+- La atención personalizada.
+- La concentración y el intercambio.
+- La construcción colectiva.
+- La integración de nuevos participantes.
+- El desarrollo de proyectos individuales.
 
-La propuesta incorpora una mirada psicopedagógica que fortalece el acompañamiento de los procesos de aprendizaje.
+## Una mirada psicopedagógica
 
-Observamos los tiempos, modos y ritmos de cada niño y niña, fortaleciendo:
+Nuestra propuesta incorpora una mirada psicopedagógica
+que fortalece el acompañamiento de los procesos de
+aprendizaje.
 
-* La autonomía en el trabajo
-* La organización de proyectos
-* La confianza en la propia expresión
-* La capacidad de sostener procesos
+Observamos los tiempos, modos y ritmos de cada niño y niña,
+acompañando el desarrollo de:
 
-El arte se convierte así en una experiencia de crecimiento integral.
+- La autonomía en el trabajo.
+- La organización de proyectos.
+- La confianza en la propia expresión.
+- La capacidad de sostener procesos.
 
-**Nuestro compromiso**
+El arte se convierte así en una experiencia de crecimiento
+integral.
 
-Sostener un espacio donde el juego creativo conviva con la profundidad, el cuidado y la formación artística.
+## Muestra anual de arte
 
-**Modalidad y organización**
+El año culmina con una muestra donde los procesos y
+producciones de los participantes encuentran un espacio
+de exhibición y celebración.
 
-**Modalidad anual**
+Una oportunidad para compartir con las familias el recorrido
+creativo realizado durante el ciclo.
 
-El taller se desarrolla de abril a diciembre, con encuentros semanales sostenidos a lo largo del año.
+## Modalidad y organización del taller
 
-La continuidad permite profundizar procesos, consolidar aprendizajes y acompañar la evolución artística de cada participante. El ingreso es posible durante el año en los grupos que cuentan con disponibilidad.
+El taller se desarrolla de abril a diciembre, con encuentros
+semanales sostenidos a lo largo del año.
 
-**Grupos reducidos**
+La continuidad permite profundizar procesos, consolidar
+aprendizajes y acompañar la evolución artística de cada
+participante.
 
-Trabajamos con cupos limitados para garantizar un acompañamiento cercano y una experiencia de calidad.
+El ingreso durante el ciclo es posible en los grupos que
+cuentan con disponibilidad.
 
-Encuentros de mayor duración
+En la sede Benavidez, los encuentros de mayor duración
+permiten profundizar en cada propuesta y desarrollar
+proyectos con más tiempo y dedicación.
 
-En 2026 ampliamos la duración de los encuentros, lo que nos permite:
+## Sedes y horarios
 
-* Profundizar en cada propuesta
-* Trabajar con mayor concentración
-* Desarrollar proyectos con más tiempo y dedicación.
+### Casa Cubo — Benavidez 111, Monte Grande
 
-**Materiales**
+Destinado a niños y niñas de 6 a 13 años.
 
-En la sede Benavidez, los materiales están incluidos dentro del arancel, favoreciendo la exploración y el acceso a distintas técnicas sin costos adicionales durante el año.
+- Martes: 18 a 19:15 h.
+- Miércoles: 18 a 19:15 h.
+- Jueves: 17:30 a 18:45 h.
+- Sábados: 14:30 a 15:45 h.
 
-> Consultar disponibilidad actualizada de cupos
-> (los horarios pueden variar según el momento del año)
+Los materiales están incluidos dentro del arancel mensual.
 
-**Sede Benavidez 111 · Monte Grande**
+### Sede Biblioteca — Florentino Ameghino 1628
 
-Infancias 6 a 13 años
+Destinado a niños y niñas de 6 a 9 años.
 
-* Martes · 18 a 19.15 hs
-* Miércoles 18 a 19.15 hs
-* Jueves · 17.30 a 18.45 hs
-* Sábados · 14.30 a 15.45 hs
+- Martes: 17:30 a 18:30 h.
 
-**Sede Biblioteca · Florentino Ameghino 1628**
+Los materiales no están incluidos en el arancel.
 
-Infancias 6 a 9 años
+## Aranceles del ciclo 2026
 
-\- Martes · 17.30 a 18.30 hs
+### Sede Benavidez
 
-**Aranceles 2026**
+- Valor mensual: $80.000.
+- Todos los materiales incluidos.
+- 15% de descuento por pago trimestral.
+- Descuento por hermano.
 
-**Ciclo abril a diciembre · Modalidad anual**
+### Sede Biblioteca
 
-**Sede Benavidez 111 · Monte Grande**
+- Valor mensual: $40.000.
+- Materiales no incluidos.
 
-Infancias 6 a 13 años
+Consultanos por los aranceles vigentes, las modalidades
+de pago y la disponibilidad de cada grupo.
 
-Valor mensual: $80.000
+## Preguntas frecuentes
 
-Incluye todos los materiales.
+### ¿Qué edad deben tener los participantes?
 
-Beneficios
+En la sede Benavidez recibimos niños y niñas de 6 a 13 años.
+En la sede Biblioteca, de 6 a 9 años.
 
-* 15% de descuento por pago trimestral
-* Descuento por hermano
+### ¿Se pueden incorporar una vez iniciado el año?
 
-**Sede Biblioteca · Florentino Ameghino 1628**
+Sí, siempre que haya disponibilidad de cupos. El equipo
+docente acompaña la integración progresiva de cada
+participante.
 
-Infancias 6 a 9 años
+### ¿Hay que llevar materiales?
 
-Valor mensual: $40.000
+En la sede Benavidez están incluidos dentro del arancel.
+En la sede Biblioteca no están incluidos.
 
-(No incluye materiales)
+### ¿Cuántos docentes acompañan cada grupo?
 
-Información de pago
+Cada turno cuenta con dos docentes en el aula, favoreciendo
+un seguimiento cercano de los procesos creativos.
 
-L
+### ¿Cómo puedo consultar por una vacante?
+
+Comunicate con Casa Cubo mediante el botón de WhatsApp
+para conocer los horarios, las condiciones de inscripción
+y los cupos disponibles.
+
+## Nuestro compromiso
+
+Sostener un espacio donde el juego creativo conviva con
+la profundidad, el cuidado y la formación artística.
+
+Conocé también nuestros
+[talleres y clases de arte en Monte Grande](/crear-nuevos-mundos/).
