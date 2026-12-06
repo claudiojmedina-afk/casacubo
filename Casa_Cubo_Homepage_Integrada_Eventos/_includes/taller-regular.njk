@@ -1,429 +1,323 @@
 <!doctype html>
-<html lang="es">
-
+<html lang="es-AR">
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+  <!-- SEO DINÁMICO -->
+  {% set seo_title = title %}
 
-  <title>{{ title }} · Crear Nuevos Mundos</title>
+  {% if not ("monte grande" in (title | lower)) %}
+    {% set seo_title = title ~ " en Monte Grande" %}
+  {% endif %}
 
-  <link rel="canonical" href="https://casacubo.com.ar{{ page.url }}">
+  <title>{{ seo_title | escape }} | Casa Cubo</title>
 
+  {% if excerpt %}
+    <meta
+      name="description"
+      content="{{ seo_title | escape }}. {{ excerpt | striptags | trim | escape }}"
+    >
+  {% else %}
+    <meta
+      name="description"
+      content="{{ seo_title | escape }}. Conocé los talleres presenciales de Crear Nuevos Mundos en Casa Cubo. Consultá horarios e inscripciones."
+    >
+  {% endif %}
+
+  <link rel="canonical" href="https://casacubo.com.ar{{ page.url | escape }}">
+
+  <!-- ESTILOS -->
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/evento.css">
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/whatsapp.css">
 </head>
 
-
-
 <body>
 
+  <!-- ENCABEZADO -->
+  <header class="site-header">
 
-<header class="site-header">
-
-  <a class="brand brand-logo" href="/" aria-label="Casa Cubo, inicio">
-    <img
-      src="/assets/img/logo-cubo.png"
-      alt="Casa Cubo"
-      width="110"
-      height="72"
-      style="display:block; width:100%; height:100%; object-fit:contain;"
-    >
-  </a>
-
-  <nav>
-
-    <a href="/">Inicio</a>
-
-    <a href="/crear-nuevos-mundos/">
-      Crear Nuevos Mundos
+    <a class="brand brand-logo" href="/" aria-label="Casa Cubo, inicio">
+      <img
+        src="/assets/img/logo-cubo.png"
+        alt="Casa Cubo"
+        width="110"
+        height="72"
+        style="display:block; width:100%; height:100%; object-fit:contain;"
+      >
     </a>
 
-  </nav>
+    <nav aria-label="Navegación principal">
+      <a href="/">Inicio</a>
+      <a href="/crear-nuevos-mundos/">Crear Nuevos Mundos</a>
+    </nav>
 
-</header>
+  </header>
 
+  <main>
 
+    <!-- HERO -->
+    <section class="event-hero">
 
-<main>
+      {% if image %}
+        <div class="hero-image">
+          <img
+            src="{{ image | escape }}"
+            alt="{{ title | escape }}"
+          >
+        </div>
+      {% endif %}
 
-  <!-- HERO -->
+      <div class="hero-copy">
 
-  <section class="event-hero">
+        <!-- CATEGORÍAS -->
+        {% if categories and categories.length %}
 
-    {% if image %}
+          <div class="workshop-categories">
+            {% for item in categories %}
+              <span class="pill">{{ item }}</span>
+            {% endfor %}
+          </div>
 
-      <div class="hero-image">
+        {% elseif category %}
 
-        <img
-          src="{{ image }}"
-          alt="{{ title }}"
-        >
+          <span class="pill">{{ category }}</span>
+
+        {% endif %}
+
+        <!-- TÍTULO Y DESCRIPCIÓN -->
+        <h1>{{ title }}</h1>
+
+        {% if excerpt %}
+          <p class="lead">{{ excerpt }}</p>
+        {% endif %}
+
+        <p>Clases presenciales en Casa Cubo, Monte Grande.</p>
+
+        <!-- INFORMACIÓN DEL TALLER -->
+        <div class="hero-meta">
+
+          {% if audience %}
+            <div>
+              <small>DESTINADO A</small>
+              <strong>{{ audience }}</strong>
+            </div>
+          {% endif %}
+
+          {% if schedule %}
+
+            <div>
+              <small>DÍAS Y HORARIOS</small>
+
+              <div class="schedule-list">
+
+                {% if schedule[0] and schedule[0].day %}
+
+                  {% for option in schedule %}
+                    <div class="schedule-option">
+
+                      <strong>{{ option.day }}</strong>
+
+                      {% if option.time %}
+                        <span>{{ option.time }}</span>
+                      {% endif %}
+
+                    </div>
+                  {% endfor %}
+
+                {% else %}
+
+                  <strong>{{ schedule }}</strong>
+
+                {% endif %}
+
+              </div>
+
+            </div>
+
+          {% endif %}
+
+          {% if price %}
+            <div>
+              <small>VALOR</small>
+              <strong>{{ price | money_ar }}</strong>
+            </div>
+          {% endif %}
+
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="hero-actions">
+
+          {% if form_url %}
+            <a class="cta" href="#inscripcion">
+              Inscribirme <span>→</span>
+            </a>
+          {% endif %}
+
+          {% set whatsapp_message = "Hola, vengo de la web y quiero consultar por el taller " ~ title %}
+
+          <a
+            class="cta"
+            href="https://wa.me/5491141720467?text={{ whatsapp_message | urlencode | escape }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="Consultar por WhatsApp sobre {{ title | escape }}"
+          >
+            Consultar por taller <span>→</span>
+          </a>
+
+        </div>
 
       </div>
 
+    </section>
+
+    <!-- CONTENIDO DEL TALLER -->
+    {% if content or include or bring %}
+
+      <section class="content-grid">
+
+        {% if content %}
+          <article class="article-copy">
+            {{ content | safe }}
+          </article>
+        {% endif %}
+
+        {% if include or bring %}
+
+          <aside class="info-card">
+
+            {% if include and include.length %}
+
+              <p class="eyebrow">QUÉ INCLUYE</p>
+
+              <ul>
+                {% for item in include %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+
+            {% endif %}
+
+            {% if bring and bring.length %}
+
+              <p class="eyebrow second">QUÉ TRAER</p>
+
+              <ul>
+                {% for item in bring %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+
+            {% endif %}
+
+          </aside>
+
+        {% endif %}
+
+      </section>
+
     {% endif %}
 
+    <!-- INSTRUCTORES -->
+    {% if instructors and instructors.length %}
 
-    <div class="hero-copy">
+      <section class="instructor-section">
 
-      {% if categories and categories.length %}
+        <div>
 
-        <div class="workshop-categories">
+          <p class="eyebrow">QUIÉNES GUÍAN EL TALLER</p>
 
-          {% for item in categories %}
+          {% for instructor in instructors %}
 
-            <span class="pill">
-              {{ item }}
-            </span>
+            <div class="instructor-item">
+
+              {% if instructor.image %}
+                <div class="instructor-photo">
+                  <img
+                    src="{{ instructor.image | escape }}"
+                    alt="{{ instructor.name | default('Docente del taller') | escape }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              {% endif %}
+
+              <div>
+
+                {% if instructor.name %}
+                  <h2>{{ instructor.name }}</h2>
+                {% endif %}
+
+                {% if instructor.role %}
+                  <p>{{ instructor.role }}</p>
+                {% endif %}
+
+              </div>
+
+            </div>
 
           {% endfor %}
 
         </div>
 
-      {% elseif category %}
+      </section>
 
-        <span class="pill">
-          {{ category }}
-        </span>
+    {% endif %}
 
-      {% endif %}
+    <!-- INSCRIPCIÓN -->
+    {% if form_url %}
 
+      <section id="inscripcion" class="registration">
 
-      <h1>
-        {{ title }}
-      </h1>
-
-
-      {% if excerpt %}
-
-        <p class="lead">
-          {{ excerpt }}
-        </p>
-
-      {% endif %}
-
-
-      <div class="hero-meta">
-
-        {% if audience %}
+        <div class="registration-head">
 
           <div>
-
-            <small>
-              DESTINADO A
-            </small>
-
-            <strong>
-              {{ audience }}
-            </strong>
-
+            <p class="eyebrow">INSCRIPCIÓN</p>
+            <h2>Sumate al taller</h2>
           </div>
 
-        {% endif %}
-
-
-        {% if schedule %}
-
-          <div>
-
-            <small>
-              DÍAS Y HORARIOS
-            </small>
-
-            <div class="schedule-list">
-
-              {% if schedule[0] and schedule[0].day %}
-
-                {% for option in schedule %}
-
-                  <div class="schedule-option">
-
-                    <strong>
-                      {{ option.day }}
-                    </strong>
-
-                    {% if option.time %}
-
-                      <span>
-                        {{ option.time }}
-                      </span>
-
-                    {% endif %}
-
-                  </div>
-
-                {% endfor %}
-
-              {% else %}
-
-                <strong>
-                  {{ schedule }}
-                </strong>
-
-              {% endif %}
-
-            </div>
-
-          </div>
-
-        {% endif %}
-
-
-        {% if price %}
-
-          <div>
-
-            <small>
-              VALOR
-            </small>
-
-            <strong>
-              {{ price | money_ar }}
-            </strong>
-
-          </div>
-
-        {% endif %}
-
-      </div>
-
-
-      <div class="hero-actions">
-
-        {% if form_url %}
-
-          <a
-            class="cta"
-            href="#inscripcion"
-          >
-            Inscribirme <span>→</span>
-          </a>
-
-        {% endif %}
-
-
-        <a
-          class="cta"
-          href="https://wa.me/5491141720467?text=Hola%2C%20vengo%20de%20la%20web%20y%20quiero%20consultar%20por%20el%20taller%20{{ title }}"
-          target="_blank"
-          rel="noopener"
-        >
-          Consultar por taller <span>→</span>
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <!-- CONTENIDO -->
-
-  {% if content or include or bring %}
-
-    <section class="content-grid">
-
-      {% if content %}
-
-        <article class="article-copy">
-          {{ content | safe }}
-        </article>
-
-      {% endif %}
-
-
-      {% if include or bring %}
-
-        <aside class="info-card">
-
-          {% if include and include.length %}
-
-            <p class="eyebrow">
-              QUÉ INCLUYE
-            </p>
-
-            <ul>
-
-              {% for item in include %}
-
-                <li>
-                  {{ item }}
-                </li>
-
-              {% endfor %}
-
-            </ul>
-
-          {% endif %}
-
-
-          {% if bring and bring.length %}
-
-            <p class="eyebrow second">
-              QUÉ TRAER
-            </p>
-
-            <ul>
-
-              {% for item in bring %}
-
-                <li>
-                  {{ item }}
-                </li>
-
-              {% endfor %}
-
-            </ul>
-
-          {% endif %}
-
-        </aside>
-
-      {% endif %}
-
-    </section>
-
-  {% endif %}
-
-
-
-  <!-- INSTRUCTORES -->
-
-  {% if instructors and instructors.length %}
-
-    <section class="instructor-section">
-
-      <div>
-
-        <p class="eyebrow">
-          QUIÉNES GUÍAN EL TALLER
-        </p>
-
-
-        {% for instructor in instructors %}
-
-          <div class="instructor-item">
-
-            {% if instructor.image %}
-
-              <div class="instructor-photo">
-
-                <img
-                  src="{{ instructor.image }}"
-                  alt="{{ instructor.name }}"
-                >
-
-              </div>
-
-            {% endif %}
-
-
-            <div>
-
-              {% if instructor.name %}
-
-                <h2>
-                  {{ instructor.name }}
-                </h2>
-
-              {% endif %}
-
-
-              {% if instructor.role %}
-
-                <p>
-                  {{ instructor.role }}
-                </p>
-
-              {% endif %}
-
-            </div>
-
-          </div>
-
-        {% endfor %}
-
-      </div>
-
-    </section>
-
-  {% endif %}
-
-
-
-  <!-- INSCRIPCIÓN -->
-
-  {% if form_url %}
-
-    <section
-      id="inscripcion"
-      class="registration"
-    >
-
-      <div class="registration-head">
-
-        <div>
-
-          <p class="eyebrow">
-            INSCRIPCIÓN
-          </p>
-
-          <h2>
-            Sumate al taller
-          </h2>
+          <p>Completá el formulario para reservar tu lugar.</p>
 
         </div>
 
+        <div class="form-frame">
+
+          <iframe
+            src="{{ form_url | escape }}"
+            title="Formulario de inscripción: {{ title | escape }}"
+            loading="lazy"
+          >
+            Cargando formulario…
+          </iframe>
+
+        </div>
 
         <p>
-          Completá el formulario para reservar tu lugar.
+          <a
+            href="{{ form_url | escape }}"
+            target="_blank"
+            rel="noopener"
+          >
+            Abrir formulario en otra pestaña ↗
+          </a>
         </p>
 
-      </div>
+      </section>
 
+    {% endif %}
 
-      <div class="form-frame">
+  </main>
 
-        <iframe
-          src="{{ form_url }}"
-          title="Formulario de inscripción: {{ title }}"
-          loading="lazy"
-        >
-          Cargando formulario…
-        </iframe>
+  <!-- PIE DE PÁGINA -->
+  {% include "footer.njk" %}
 
-      </div>
-
-
-      <p>
-        <a
-          href="{{ form_url }}"
-          target="_blank"
-          rel="noopener"
-        >
-          Abrir formulario en otra pestaña ↗
-        </a>
-      </p>
-
-    </section>
-
-  {% endif %}
-
-</main>
-
-{% include "footer.njk" %}
-
-<!-- BOTÓN GLOBAL DE WHATSAPP -->
-{% include "whatsapp.njk" %}
+  <!-- BOTÓN GLOBAL DE WHATSAPP -->
+  {% include "whatsapp.njk" %}
 
 </body>
 </html>
