@@ -6,6 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- SEO -->
   <title>Talleres de arte en Monte Grande | Casa Cubo</title>
 
   <meta
@@ -13,7 +14,7 @@
     content="Descubrí las clases y talleres de arte de Crear Nuevos Mundos en Monte Grande. Un espacio creativo para aprender, experimentar y crear en Casa Cubo."
   >
 
-  <link rel="canonical" href="https://casacubo.com.ar{{ page.url }}">
+  <link rel="canonical" href="https://casacubo.com.ar{{ page.url | escape }}">
 
   <!-- TIPOGRAFÍAS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,38 +31,74 @@
   <link rel="stylesheet" href="/css/whatsapp.css">
   <link rel="stylesheet" href="/css/crear-nuevos-mundos.css">
 
-  
-<!-- DATOS ESTRUCTURADOS SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://casacubo.com.ar/#negocio",
-  "name": "Casa Cubo",
-  "description": "Espacio creativo en Monte Grande dedicado al arte, los oficios, las clases y los talleres presenciales a través de Crear Nuevos Mundos.",
-  "url": "https://casacubo.com.ar/",
-  "logo": "https://casacubo.com.ar/assets/img/logo-cubo.png",
-  "image": "https://casacubo.com.ar/assets/img/hero.jpg",
-  "telephone": "+5491141720467",
-  "email": "hola.casacubo@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Benavidez 111",
-    "addressLocality": "Monte Grande",
-    "addressRegion": "Buenos Aires",
-    "addressCountry": "AR"
-  },
-  "areaServed": {
-    "@type": "AdministrativeArea",
-    "name": "Esteban Echeverría"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Talleres y clases de Crear Nuevos Mundos",
-    "url": "https://casacubo.com.ar/crear-nuevos-mundos/"
+  <!-- DATOS ESTRUCTURADOS: NEGOCIO LOCAL -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://casacubo.com.ar/#negocio",
+    "name": "Casa Cubo",
+    "description": "Espacio creativo en Monte Grande dedicado al arte, los oficios, las clases y los talleres presenciales a través de Crear Nuevos Mundos.",
+    "url": "https://casacubo.com.ar/",
+    "logo": "https://casacubo.com.ar/assets/img/logo-cubo.png",
+    "image": "https://casacubo.com.ar/assets/img/hero.jpg",
+    "telephone": "+5491141720467",
+    "email": "hola.casacubo@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Benavidez 111",
+      "addressLocality": "Monte Grande",
+      "addressRegion": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Esteban Echeverría"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Talleres y clases de Crear Nuevos Mundos",
+      "url": "https://casacubo.com.ar/crear-nuevos-mundos/"
+    }
   }
-}
-</script>
+  </script>
+
+  <!-- DATOS ESTRUCTURADOS: LISTA DINÁMICA DE CURSOS -->
+  {% set cursosSEO = [] %}
+
+  {% for taller in collections.talleres_regulares %}
+    {% if taller.data.status == "publicado"
+      and taller.url
+      and taller.data.title
+      and taller.data.excerpt
+      and taller.data.instructors
+      and taller.data.instructors.length %}
+
+      {% set agregado = cursosSEO.push(taller) %}
+
+    {% endif %}
+  {% endfor %}
+
+  {% if cursosSEO.length >= 3 %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": "https://casacubo.com.ar/crear-nuevos-mundos/#cursos",
+      "name": "Talleres de arte de Crear Nuevos Mundos",
+      "numberOfItems": {{ cursosSEO.length }},
+      "itemListElement": [
+        {% for taller in cursosSEO %}
+          {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "url": {{ ("https://casacubo.com.ar" ~ taller.url) | dump | replace("<", "\\u003c") | safe }}
+          }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
+  {% endif %}
 
 </head>
 
@@ -88,7 +125,11 @@
       Menú
     </button>
 
-    <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+    <nav
+      id="main-nav"
+      class="main-nav"
+      aria-label="Navegación principal"
+    >
       <a href="/">Inicio</a>
       <a href="/#talleres">Experiencias</a>
 
@@ -166,11 +207,13 @@
     <section class="cnm-agenda section-shell">
 
       <div class="cnm-agenda-copy">
+
         <span class="eyebrow">AGENDA</span>
 
         <h2>{{ agenda_title }}</h2>
 
         <p>{{ agenda_text }}</p>
+
       </div>
 
       {% if agenda_image %}
@@ -252,14 +295,13 @@
 
       </div>
 
-      <!-- TARJETAS DE TALLERES -->
+      <!-- TARJETAS DINÁMICAS DE TALLERES -->
       <div
         id="regular-workshops-grid"
         class="cnm-grid"
       >
 
         {% for taller in collections.talleres_regulares %}
-
           {% if taller.data.status == "publicado" %}
 
             <article
@@ -283,7 +325,6 @@
                 >
 
                 {% if taller.data.categories and taller.data.categories.length %}
-
                   <div class="cnm-card-categories">
 
                     {% for category in taller.data.categories %}
@@ -293,7 +334,6 @@
                     {% endfor %}
 
                   </div>
-
                 {% endif %}
 
               </a>
@@ -317,7 +357,6 @@
                     {% if taller.data.schedule[0] and taller.data.schedule[0].day %}
 
                       {% for option in taller.data.schedule %}
-
                         <p class="cnm-meta">
                           ▣ {{ option.day }}
 
@@ -325,7 +364,6 @@
                             · {{ option.time }}
                           {% endif %}
                         </p>
-
                       {% endfor %}
 
                     {% else %}
@@ -347,23 +385,14 @@
                   </p>
                 {% endif %}
 
-                <!-- PROFESORES -->
+                <!-- DOCENTES -->
                 {% if taller.data.instructors and taller.data.instructors.length %}
-
                   <p class="cnm-meta">
                     Con
-
                     {% for instructor in taller.data.instructors %}
-
-                      {{ instructor.name }}
-
-                      {% if not loop.last %}
-                        ·
-                      {% endif %}
-
+                      {{ instructor.name }}{% if not loop.last %} · {% endif %}
                     {% endfor %}
                   </p>
-
                 {% endif %}
 
                 <!-- DESCRIPCIÓN -->
@@ -371,6 +400,7 @@
                   {{ taller.data.excerpt }}
                 </p>
 
+                <!-- ENLACE AL TALLER -->
                 <a
                   class="cnm-more"
                   href="{{ taller.url | escape }}"
@@ -384,7 +414,6 @@
             </article>
 
           {% endif %}
-
         {% endfor %}
 
       </div>
@@ -402,7 +431,7 @@
 
   </main>
 
-  <!-- PIE DE PÁGINA -->
+  <!-- PIE DE PÁGINA GLOBAL -->
   {% include "footer.njk" %}
 
   <!-- SCRIPTS -->
