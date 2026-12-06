@@ -1,25 +1,30 @@
-<!doctype html>
-<html lang="es">
 
+<!doctype html>
+<html lang="es-AR">
 
 <head>
-
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+  <!-- SEO DINÁMICO -->
+  {% set seo_title = title %}
 
-  <title>{{ title }} | Cumples Casa Cubo</title>
+  {% if not ("monte grande" in (title | lower)) %}
+    {% set seo_title = title ~ " en Monte Grande" %}
+  {% endif %}
+
+  {% set seo_description = excerpt | default("Descubrí una propuesta de cumpleaños creativo en Casa Cubo, Monte Grande. Una experiencia para celebrar, jugar y crear.", true) | striptags | trim %}
+
+  <title>{{ seo_title | escape }} | Cumples Casa Cubo</title>
 
   <meta
     name="description"
-    content="{{ excerpt }}"
+    content="{{ seo_description | escape }}"
   >
 
-  <link rel="canonical" href="https://casacubo.com.ar{{ page.url }}">
+  <link rel="canonical" href="https://casacubo.com.ar{{ page.url | escape }}">
 
+  <!-- TIPOGRAFÍAS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -28,334 +33,363 @@
     rel="stylesheet"
   >
 
+  <!-- ESTILOS -->
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/whatsapp.css">
 
-</head>
+  <!-- DATOS ESTRUCTURADOS DEL SERVICIO -->
+  {% if status == "publicado" and title %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": {{ ("https://casacubo.com.ar" ~ page.url ~ "#servicio") | dump | replace("<", "\\u003c") | safe }},
+      "name": {{ title | dump | replace("<", "\\u003c") | safe }},
+      "description": {{ seo_description | dump | replace("<", "\\u003c") | safe }},
+      "url": {{ ("https://casacubo.com.ar" ~ page.url) | dump | replace("<", "\\u003c") | safe }},
+      "serviceType": "Cumpleaños artísticos y creativos",
+      "provider": {
+        "@type": "LocalBusiness",
+        "@id": "https://casacubo.com.ar/#negocio",
+        "name": "Casa Cubo",
+        "url": "https://casacubo.com.ar/"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Monte Grande"
+      }
+    }
+    </script>
+  {% endif %}
 
+</head>
 
 <body>
 
+  <!-- ENCABEZADO -->
+  <header class="site-header">
 
-<header class="site-header">
-
-  <a class="brand brand-logo" href="/" aria-label="Casa Cubo, inicio">
-    <img
-      src="/assets/img/logo-cubo.png"
-      alt="Casa Cubo"
-      width="110"
-      height="72"
-    >
-  </a>
-
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="main-nav"
-  >
-    Menú
-  </button>
-
-  <nav id="main-nav" class="main-nav">
-
-    <a href="/">Inicio</a>
-
-    <a href="/crear-nuevos-mundos/">Clases</a>
-
-    <a href="/eventos/">Eventos</a>
-
-    <a class="active" href="/cumples/">Cumples</a>
-
-  </nav>
-
-  <div class="header-actions">
-
-    <a
-      class="store-link"
-      href="https://crearnuevosmundos.empretienda.com.ar/"
-      target="_blank"
-      rel="noopener"
-    >
-      Tienda online ↗
+    <a class="brand brand-logo" href="/" aria-label="Casa Cubo, inicio">
+      <img
+        src="/assets/img/logo-cubo.png"
+        alt="Casa Cubo"
+        width="110"
+        height="72"
+      >
     </a>
 
-  </div>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      Menú
+    </button>
 
-</header>
+    <nav
+      id="main-nav"
+      class="main-nav"
+      aria-label="Navegación principal"
+    >
+      <a href="/">Inicio</a>
+      <a href="/crear-nuevos-mundos/">Clases</a>
+      <a href="/eventos/">Eventos</a>
+      <a class="active" href="/cumples/">Cumples</a>
+    </nav>
 
+    <div class="header-actions">
 
-<main class="cumple-detail">
-
-  <section class="cumple-detail-hero section-shell">
-
-    <div class="cumple-detail-copy">
-
-      <div class="cumple-breadcrumb">
-
-        <a href="/cumples/">
-          Cumples
-        </a>
-
-        <span>→</span>
-
-        <span>{{ title }}</span>
-
-      </div>
-
-      <span class="eyebrow">
-        CUMPLE CREATIVO
-      </span>
-
-      <h1>
-        {{ title }}
-      </h1>
-
-      <p class="cumple-detail-excerpt">
-        {{ excerpt }}
-      </p>
-
-      <div class="cumple-description">
-        {{ description | safe }}
-      </div>
+      <a
+        class="store-link"
+        href="https://crearnuevosmundos.empretienda.com.ar/"
+        target="_blank"
+        rel="noopener"
+      >
+        Tienda online ↗
+      </a>
 
     </div>
 
+  </header>
 
-    <div class="cumple-gallery" data-cumple-gallery>
+  <main class="cumple-detail">
 
-      <div class="cumple-gallery-main">
+    <!-- PRESENTACIÓN -->
+    <section class="cumple-detail-hero section-shell">
 
-        <img
-          data-cumple-main-image
-          src="{{ cover_image }}"
-          alt="{{ title }}"
-        >
+      <div class="cumple-detail-copy">
+
+        <div class="cumple-breadcrumb">
+          <a href="/cumples/">Cumples</a>
+          <span aria-hidden="true">→</span>
+          <span>{{ title }}</span>
+        </div>
+
+        <span class="eyebrow">
+          CUMPLE CREATIVO EN MONTE GRANDE
+        </span>
+
+        <h1>{{ title }}</h1>
+
+        {% if excerpt %}
+          <p class="cumple-detail-excerpt">
+            {{ excerpt }}
+          </p>
+        {% endif %}
+
+        {% if description %}
+          <div class="cumple-description">
+            {{ description | safe }}
+          </div>
+        {% endif %}
 
       </div>
 
+      <!-- GALERÍA -->
+      {% if cover_image %}
 
-      {% if gallery %}
+        <div class="cumple-gallery" data-cumple-gallery>
 
-        <div class="cumple-gallery-thumbs">
+          <div class="cumple-gallery-main">
 
-          <button
-            class="cumple-gallery-thumb is-active"
-            type="button"
-            data-gallery-image="{{ cover_image }}"
-          >
             <img
-              src="{{ cover_image }}"
-              alt="{{ title }}"
+              data-cumple-main-image
+              src="{{ cover_image | escape }}"
+              alt="{{ title | escape }}"
+              fetchpriority="high"
             >
-          </button>
 
+          </div>
 
-          {% for photo in gallery %}
+          {% if gallery and gallery.length %}
 
-            <button
-              class="cumple-gallery-thumb"
-              type="button"
-              data-gallery-image="{{ photo.image }}"
-            >
-              <img
-                src="{{ photo.image }}"
-                alt="{{ photo.alt or title }}"
+            <div class="cumple-gallery-thumbs">
+
+              <button
+                class="cumple-gallery-thumb is-active"
+                type="button"
+                data-gallery-image="{{ cover_image | escape }}"
+                data-gallery-alt="{{ title | escape }}"
+                aria-label="Ver imagen principal"
+                aria-pressed="true"
               >
-            </button>
+                <img
+                  src="{{ cover_image | escape }}"
+                  alt="{{ title | escape }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
 
-          {% endfor %}
+              {% for photo in gallery %}
+
+                {% if photo.image %}
+
+                  <button
+                    class="cumple-gallery-thumb"
+                    type="button"
+                    data-gallery-image="{{ photo.image | escape }}"
+                    data-gallery-alt="{{ (photo.alt or title) | escape }}"
+                    aria-label="Ver fotografía {{ loop.index }}"
+                    aria-pressed="false"
+                  >
+                    <img
+                      src="{{ photo.image | escape }}"
+                      alt="{{ (photo.alt or title) | escape }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </button>
+
+                {% endif %}
+
+              {% endfor %}
+
+            </div>
+
+          {% endif %}
 
         </div>
 
       {% endif %}
 
-    </div>
+    </section>
 
-  </section>
+    <!-- INFORMACIÓN PRINCIPAL -->
+    <section class="cumple-facts section-shell">
 
-
-  <section class="cumple-facts section-shell">
-
-    {% if age %}
-
-      <div class="cumple-fact">
-
-        <strong>Edad sugerida</strong>
-
-        <span>
-          {{ age }}
-        </span>
-
-      </div>
-
-    {% endif %}
-
-
-    <div class="cumple-fact">
-
-      <strong>Duración</strong>
-
-      <span>
-        {{ duration }}
-      </span>
-
-    </div>
-
-
-    {% if participants %}
-
-      <div class="cumple-fact">
-
-        <strong>Participantes</strong>
-
-        <span>
-          {{ participants }}
-        </span>
-
-      </div>
-
-    {% endif %}
-
-
-    {% if price %}
-
-      <div class="cumple-fact">
-
-        <strong>Precio</strong>
-
-        <span>
-          ${{ price | money_ar }}
-          {% if price_text %}
-            {{ price_text }}
-          {% endif %}
-        </span>
-
-      </div>
-
-    {% endif %}
-
-  </section>
-
-
-  <section class="cumple-info section-shell">
-
-    {% if include %}
-
-      <div class="cumple-info-card cumple-info-blue">
-
-        <span class="eyebrow">
-          TODO LISTO PARA FESTEJAR
-        </span>
-
-        <h2>
-          ¿Qué incluye?
-        </h2>
-
-        <ul>
-
-          {% for item in include %}
-
-            <li>
-              ✓ {{ item }}
-            </li>
-
-          {% endfor %}
-
-        </ul>
-
-      </div>
-
-    {% endif %}
-
-
-    {% if proposal %}
-
-      <div class="cumple-info-card cumple-info-yellow">
-
-        <span class="eyebrow">
-          LA EXPERIENCIA
-        </span>
-
-        <h2>
-          ¿Cómo es la propuesta?
-        </h2>
-
-        <div>
-          {{ proposal | safe }}
+      {% if age %}
+        <div class="cumple-fact">
+          <strong>Edad sugerida</strong>
+          <span>{{ age }}</span>
         </div>
+      {% endif %}
 
-      </div>
+      {% if duration %}
+        <div class="cumple-fact">
+          <strong>Duración</strong>
+          <span>{{ duration }}</span>
+        </div>
+      {% endif %}
+
+      {% if participants %}
+        <div class="cumple-fact">
+          <strong>Participantes</strong>
+          <span>{{ participants }}</span>
+        </div>
+      {% endif %}
+
+      {% if price %}
+        <div class="cumple-fact">
+
+          <strong>Precio</strong>
+
+          <span>
+            {{ price | money_ar }}
+
+            {% if price_text %}
+              {{ price_text }}
+            {% endif %}
+          </span>
+
+        </div>
+      {% endif %}
+
+    </section>
+
+    <!-- DETALLES DE LA PROPUESTA -->
+    {% if include or proposal %}
+
+      <section class="cumple-info section-shell">
+
+        {% if include and include.length %}
+
+          <div class="cumple-info-card cumple-info-blue">
+
+            <span class="eyebrow">
+              TODO LISTO PARA FESTEJAR
+            </span>
+
+            <h2>¿Qué incluye?</h2>
+
+            <ul>
+              {% for item in include %}
+                <li>✓ {{ item }}</li>
+              {% endfor %}
+            </ul>
+
+          </div>
+
+        {% endif %}
+
+        {% if proposal %}
+
+          <div class="cumple-info-card cumple-info-yellow">
+
+            <span class="eyebrow">
+              LA EXPERIENCIA
+            </span>
+
+            <h2>¿Cómo es la propuesta?</h2>
+
+            <div>
+              {{ proposal | safe }}
+            </div>
+
+          </div>
+
+        {% endif %}
+
+      </section>
 
     {% endif %}
 
-  </section>
+    <!-- CONSULTAS Y RESERVAS -->
+    <section class="cumple-cta section-shell">
 
+      <div>
 
-  <section class="cumple-cta section-shell">
+        <span class="eyebrow">
+          ¿LISTOS PARA FESTEJAR?
+        </span>
 
-    <div>
+        <h2>Consultanos por fechas disponibles</h2>
 
-      <span class="eyebrow">
-        ¿LISTOS PARA FESTEJAR?
-      </span>
+        <p>
+          Festejá un cumpleaños diferente en Casa Cubo,
+          nuestro espacio creativo en Monte Grande.
+        </p>
 
-      <h2>
-        Consultanos por fechas disponibles
-      </h2>
+        <p>
+          Contanos la edad, cantidad de chicos y la propuesta
+          que eligieron.
+        </p>
 
-      <p>
-        Contanos la edad, cantidad de chicos y la propuesta que eligieron.
-      </p>
+        <p>
+          Encontranos en Benavidez 111, Monte Grande,
+          Buenos Aires.
+        </p>
 
-    </div>
+      </div>
 
-    
-  </section>
+      {% set whatsapp_message = "Hola, vengo de la web de Casa Cubo y quiero consultar por la propuesta de cumpleaños: " ~ title %}
 
-</main>
+      <a
+        class="button button-dark"
+        href="https://wa.me/5491141720467?text={{ whatsapp_message | urlencode | escape }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Consultar disponibilidad de {{ title | escape }} por WhatsApp"
+      >
+        Consultar disponibilidad <span>→</span>
+      </a>
 
+    </section>
 
-{% include "footer.njk" %}
+  </main>
 
-{% include "whatsapp.njk" %}
+  <!-- PIE DE PÁGINA GLOBAL -->
+  {% include "footer.njk" %}
 
+  <!-- BOTÓN GLOBAL DE WHATSAPP -->
+  {% include "whatsapp.njk" %}
 
-<script>
+  <!-- FUNCIONAMIENTO DE LA GALERÍA -->
+  <script>
+    (() => {
+      const gallery = document.querySelector('[data-cumple-gallery]');
 
-  const gallery = document.querySelector('[data-cumple-gallery]');
+      if (!gallery) return;
 
-  if (gallery) {
+      const mainImage = gallery.querySelector('[data-cumple-main-image]');
+      const buttons = gallery.querySelectorAll('[data-gallery-image]');
 
-    const mainImage =
-      gallery.querySelector('[data-cumple-main-image]');
+      if (!mainImage) return;
 
-    const buttons =
-      gallery.querySelectorAll('[data-gallery-image]');
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          mainImage.src = button.dataset.galleryImage;
 
-    buttons.forEach(button => {
+          if (button.dataset.galleryAlt) {
+            mainImage.alt = button.dataset.galleryAlt;
+          }
 
-      button.addEventListener('click', () => {
+          buttons.forEach(item => {
+            item.classList.remove('is-active');
+            item.setAttribute('aria-pressed', 'false');
+          });
 
-        mainImage.src =
-          button.dataset.galleryImage;
-
-        buttons.forEach(item => {
-          item.classList.remove('is-active');
+          button.classList.add('is-active');
+          button.setAttribute('aria-pressed', 'true');
         });
-
-        button.classList.add('is-active');
-
       });
+    })();
+  </script>
 
-    });
-
-  }
-
-</script>
-
-<script src="/js/script.js"></script>
+  <!-- SCRIPT GENERAL -->
+  <script src="/js/script.js"></script>
 
 </body>
 </html>
