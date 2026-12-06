@@ -1,125 +1,418 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }} | Casa Cubo</title>
-  <meta name="description" content="{{ excerpt }}">
 
-  <link rel="canonical" href="https://casacubo.com.ar{{ page.url }}">
+  <!-- CONFIGURACIÓN SEO DINÁMICA -->
+  {% set canonical_url = "https://casacubo.com.ar" ~ page.url %}
+  {% set seo_title = title %}
+  {% set es_casa_cubo = (location | default("", true) | trim | lower) == "casa cubo" %}
 
-  <meta property="og:title" content="{{ title }} | Casa Cubo">
-  <meta property="og:description" content="{{ excerpt }}">
-  <meta property="og:image" content="{{ image }}">
+  {% if es_casa_cubo and not ("monte grande" in (title | lower)) %}
+    {% set seo_title = title ~ " en Monte Grande" %}
+  {% endif %}
+
+  {% set seo_description = excerpt | default("Descubrí esta experiencia creativa organizada por Casa Cubo. Un encuentro para aprender, crear y compartir.", true) | striptags | trim %}
+
+  {% set social_image = image %}
+
+  {% if image and image[0] == "/" and image[1] != "/" %}
+    {% set social_image = "https://casacubo.com.ar" ~ image %}
+  {% endif %}
+
+  <!-- SEO -->
+  <title>{{ seo_title | escape }} | Casa Cubo</title>
+
+  <meta
+    name="description"
+    content="{{ seo_description | escape }}"
+  >
+
+  <link
+    rel="canonical"
+    href="{{ canonical_url | escape }}"
+  >
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:title" content="{{ seo_title | escape }} | Casa Cubo">
+  <meta property="og:description" content="{{ seo_description | escape }}">
+  <meta property="og:url" content="{{ canonical_url | escape }}">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Casa Cubo">
+  <meta property="og:locale" content="es_AR">
 
+  {% if social_image %}
+    <meta property="og:image" content="{{ social_image | escape }}">
+    <meta property="og:image:alt" content="{{ title | escape }}">
+  {% endif %}
+
+  <!-- TARJETAS PARA REDES SOCIALES -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title | escape }} | Casa Cubo">
+  <meta name="twitter:description" content="{{ seo_description | escape }}">
+
+  {% if social_image %}
+    <meta name="twitter:image" content="{{ social_image | escape }}">
+  {% endif %}
+
+  <!-- ESTILOS -->
   <link rel="stylesheet" href="/css/evento.css">
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/whatsapp.css">
+
+  <!-- VALIDACIÓN DEL FORMATO DE FECHAS -->
+  {% set fecha_inicio_json = sort_date | dump %}
+  {% set fecha_fin_json = end_date | dump %}
+
+  {% set formato_fecha = r/^"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}([.][0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})?"$/ %}
+
+  <!-- DATOS ESTRUCTURADOS DEL EVENTO -->
+  {% if (status == "publicado" or status == "finalizado")
+    and title
+    and sort_date
+    and formato_fecha.test(fecha_inicio_json)
+    and es_casa_cubo %}
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": {{ (canonical_url ~ "#evento") | dump | replace("<", "\\u003c") | safe }},
+      "name": {{ title | dump | replace("<", "\\u003c") | safe }},
+      "description": {{ seo_description | dump | replace("<", "\\u003c") | safe }},
+      "url": {{ canonical_url | dump | replace("<", "\\u003c") | safe }},
+      "startDate": {{ fecha_inicio_json | safe }},
+
+      {% if end_date and formato_fecha.test(fecha_fin_json) %}
+        "endDate": {{ fecha_fin_json | safe }},
+      {% endif %}
+
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+
+      {% if social_image %}
+        "image": {{ social_image | dump | replace("<", "\\u003c") | safe }},
+      {% endif %}
+
+      "location": {
+        "@type": "Place",
+        "name": "Casa Cubo",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Benavidez 111",
+          "addressLocality": "Monte Grande",
+          "addressRegion": "Buenos Aires",
+          "addressCountry": "AR"
+        }
+      },
+
+      "organizer": {
+        "@type": "Organization",
+        "@id": "https://casacubo.com.ar/#negocio",
+        "name": "Casa Cubo",
+        "url": "https://casacubo.com.ar/"
+      }
+    }
+    </script>
+
+  {% endif %}
+
 </head>
 
-<body data-event-page data-event-start="{{ sort_date }}" {% if end_date %}data-event-end="{{ end_date }}"{% endif %} data-event-status="{{ status }}">
-  
-<header class="site-header">
+<body
+  data-event-page
+  data-event-start="{{ sort_date }}"
+  {% if end_date %}data-event-end="{{ end_date }}"{% endif %}
+  data-event-status="{{ status }}"
+>
 
-  <a class="brand brand-logo" href="/" aria-label="Casa Cubo, inicio">
-    <img
-      src="/assets/img/logo-cubo.png"
-      alt="Casa Cubo"
-      width="110"
-      height="72"
-      style="display:block; width:110px; height:72px; object-fit:contain;"
-    >
-  </a>
+  <!-- ENCABEZADO -->
+  <header class="site-header">
 
-  <nav>
-    <a href="/">Inicio</a>
-    <a href="/eventos/">Eventos</a>
-    <a href="/crear-nuevos-mundos/">Clases</a>
-    <a href="/cumples/">Cumples</a>
     <a
-      href="https://crearnuevosmundos.empretienda.com.ar/"
-      target="_blank"
-      rel="noopener"
+      class="brand brand-logo"
+      href="/"
+      aria-label="Casa Cubo, inicio"
     >
-      Tienda online ↗
+      <img
+        src="/assets/img/logo-cubo.png"
+        alt="Casa Cubo"
+        width="110"
+        height="72"
+        style="display:block; width:110px; height:72px; object-fit:contain;"
+      >
     </a>
-  </nav>
 
-</header>
+    <nav aria-label="Navegación principal">
 
+      <a href="/">Inicio</a>
+      <a href="/eventos/">Eventos</a>
+      <a href="/crear-nuevos-mundos/">Clases</a>
+      <a href="/cumples/">Cumples</a>
+
+      <a
+        href="https://crearnuevosmundos.empretienda.com.ar/"
+        target="_blank"
+        rel="noopener"
+      >
+        Tienda online ↗
+      </a>
+
+    </nav>
+
+  </header>
 
   <main>
+
+    <!-- PRESENTACIÓN DEL EVENTO -->
     <section class="event-hero">
-      <div class="hero-image"><img src="{{ image }}" alt="{{ title }}"></div>
-      <div class="hero-copy">
-        <span class="pill">{{ category }}</span>
-        <p class="eyebrow">CASA CUBO / EXPERIENCIAS</p>
-        <h1>{{ title }}</h1>
-        <p class="lead">{{ excerpt }}</p>
-        <div class="hero-meta">
-          <div><small>CUÁNDO</small><strong>{{ sort_date | date_es }}</strong><span>{{ time }}</span></div>
-          <div><small>DÓNDE</small><strong>{{ location }}</strong><span>{{ duration }}</span></div>
-          <div><small>VALOR</small><strong>{{ price | money_ar }}</strong><span>{{ audience }}</span></div>
+
+      {% if image %}
+        <div class="hero-image">
+          <img
+            src="{{ image | escape }}"
+            alt="{{ title | escape }}"
+            fetchpriority="high"
+          >
         </div>
-        <a class="cta" data-registration-cta href="#inscripcion">Reservar mi lugar <span>↘</span></a>
+      {% endif %}
+
+      <div class="hero-copy">
+
+        {% if category %}
+          <span class="pill">{{ category }}</span>
+        {% endif %}
+
+        <p class="eyebrow">
+          CASA CUBO / EXPERIENCIAS
+        </p>
+
+        <h1>{{ title }}</h1>
+
+        {% if excerpt %}
+          <p class="lead">{{ excerpt }}</p>
+        {% endif %}
+
+        <!-- INFORMACIÓN PRINCIPAL -->
+        <div class="hero-meta">
+
+          <div>
+            <small>CUÁNDO</small>
+            <strong>{{ sort_date | date_es }}</strong>
+
+            {% if time %}
+              <span>{{ time }}</span>
+            {% endif %}
+          </div>
+
+          <div>
+            <small>DÓNDE</small>
+
+            {% if es_casa_cubo %}
+              <strong>Casa Cubo, Monte Grande</strong>
+            {% else %}
+              <strong>{{ location }}</strong>
+            {% endif %}
+
+            {% if duration %}
+              <span>{{ duration }}</span>
+            {% endif %}
+          </div>
+
+          <div>
+            <small>VALOR</small>
+
+            {% if price is defined and price != null and price !== "" %}
+              <strong>{{ price | money_ar }}</strong>
+            {% else %}
+              <strong>Consultar</strong>
+            {% endif %}
+
+            {% if audience %}
+              <span>{{ audience }}</span>
+            {% endif %}
+          </div>
+
+        </div>
+
+        <!-- BOTÓN DE INSCRIPCIÓN -->
+        <a
+          class="cta"
+          data-registration-cta
+          href="#inscripcion"
+        >
+          Reservar mi lugar <span>↘</span>
+        </a>
+
       </div>
+
     </section>
 
+    <!-- CONTENIDO DEL EVENTO -->
     <section class="content-grid">
+
       <article class="article-copy">
         {{ content | safe }}
       </article>
 
-      <aside class="info-card">
-        <p class="eyebrow">ESTA EXPERIENCIA INCLUYE</p>
-        <ul>
-          {% for item in include %}<li>{{ item }}</li>{% endfor %}
-        </ul>
-        {% if bring and bring.length %}
-        <p class="eyebrow second">TENÉS QUE TRAER</p>
-        <ul>{% for item in bring %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% if (include and include.length) or (bring and bring.length) %}
+
+        <aside class="info-card">
+
+          {% if include and include.length %}
+
+            <p class="eyebrow">
+              ESTA EXPERIENCIA INCLUYE
+            </p>
+
+            <ul>
+              {% for item in include %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+
+          {% endif %}
+
+          {% if bring and bring.length %}
+
+            <p class="eyebrow second">
+              TENÉS QUE TRAER
+            </p>
+
+            <ul>
+              {% for item in bring %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+
+          {% endif %}
+
+        </aside>
+
+      {% endif %}
+
+    </section>
+
+    <!-- DOCENTE O RESPONSABLE DEL ENCUENTRO -->
+    {% if instructor %}
+
+      <section class="instructor-section">
+
+        {% if instructor_image %}
+
+          <div class="instructor-photo">
+            <img
+              src="{{ instructor_image | escape }}"
+              alt="{{ instructor | escape }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
         {% endif %}
-      </aside>
-    </section>
 
-    <section class="instructor-section">
-      <div class="instructor-photo"><img src="{{ instructor_image }}" alt="{{ instructor }}"></div>
-      <div>
-        <p class="eyebrow">QUIÉN GUÍA EL ENCUENTRO</p>
-        <h2>{{ instructor }}</h2>
-        <p>{{ instructor_role }}</p>
-      </div>
-    </section>
-
-    <section id="inscripcion" class="registration" data-registration-open>
-      <div class="registration-head">
         <div>
-          <p class="eyebrow">RESERVÁ TU LUGAR</p>
-          <h2>Nos vemos en Casa Cubo.</h2>
+
+          <p class="eyebrow">
+            QUIÉN GUÍA EL ENCUENTRO
+          </p>
+
+          <h2>{{ instructor }}</h2>
+
+          {% if instructor_role %}
+            <p>{{ instructor_role }}</p>
+          {% endif %}
+
         </div>
-        <p>Completá el formulario y tus datos quedarán registrados para este evento.</p>
+
+      </section>
+
+    {% endif %}
+
+    <!-- INSCRIPCIÓN ABIERTA -->
+    <section
+      id="inscripcion"
+      class="registration"
+      data-registration-open
+    >
+
+      <div class="registration-head">
+
+        <div>
+
+          <p class="eyebrow">
+            RESERVÁ TU LUGAR
+          </p>
+
+          <h2>Nos vemos en Casa Cubo.</h2>
+
+        </div>
+
+        <p>
+          Completá el formulario y tus datos quedarán
+          registrados para este evento.
+        </p>
+
       </div>
+
       <div class="form-frame">
-  <iframe
-    data-registration-frame
-    data-form-src="{{ form_url }}"
-    title="Formulario de inscripción: {{ title }}"
-    loading="lazy"
-  ></iframe>
-</div>
+
+        <iframe
+          data-registration-frame
+          data-form-src="{{ form_url | escape }}"
+          title="Formulario de inscripción: {{ title | escape }}"
+          loading="lazy"
+        ></iframe>
+
+      </div>
+
     </section>
-    <section class="registration" data-registration-closed hidden>
-      <div class="registration-head"><div><p class="eyebrow">EXPERIENCIA FINALIZADA</p><h2>Este encuentro ya pasó.</h2></div><p>Podés conocer nuestras próximas experiencias en la agenda.</p></div>
-      <p><a class="cta" href="/eventos/">Ver próximas experiencias ↗</a></p>
+
+    <!-- INSCRIPCIÓN CERRADA AUTOMÁTICAMENTE -->
+    <section
+      class="registration"
+      data-registration-closed
+      hidden
+    >
+
+      <div class="registration-head">
+
+        <div>
+
+          <p class="eyebrow">
+            EXPERIENCIA FINALIZADA
+          </p>
+
+          <h2>Este encuentro ya pasó.</h2>
+
+        </div>
+
+        <p>
+          Podés conocer nuestras próximas experiencias
+          en la agenda de Casa Cubo.
+        </p>
+
+      </div>
+
+      <p>
+        <a class="cta" href="/eventos/">
+          Ver próximas experiencias ↗
+        </a>
+      </p>
+
     </section>
+
   </main>
 
+  <!-- PIE DE PÁGINA GLOBAL -->
   {% include "footer.njk" %}
 
- {% include "whatsapp.njk" %}
+  <!-- BOTÓN GLOBAL DE WHATSAPP -->
+  {% include "whatsapp.njk" %}
 
-<script src="/js/eventos-auto.js" defer></script>
+  <!-- VENCIMIENTO AUTOMÁTICO Y CONTROL DE INSCRIPCIONES -->
+  <script src="/js/eventos-auto.js" defer></script>
+
 </body>
 </html>
