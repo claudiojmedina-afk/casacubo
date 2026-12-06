@@ -1,4 +1,3 @@
-
 ---
 title: Taller de Bordado Tradicional
 slug: taller-bordado
