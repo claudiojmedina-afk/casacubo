@@ -33,6 +33,29 @@
   <link rel="stylesheet" href="/css/evento.css">
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/whatsapp.css">
+
+  
+  <!-- DATOS ESTRUCTURADOS DEL TALLER -->
+  {% if status == "publicado" and title and excerpt and instructors and instructors.length %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "@id": {{ ("https://casacubo.com.ar" ~ page.url ~ "#curso") | dump | replace("<", "\\u003c") | safe }},
+      "name": {{ title | dump | replace("<", "\\u003c") | safe }},
+      "description": {{ excerpt | striptags | trim | dump | replace("<", "\\u003c") | safe }},
+      "url": {{ ("https://casacubo.com.ar" ~ page.url) | dump | replace("<", "\\u003c") | safe }},
+      "inLanguage": "es-AR",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://casacubo.com.ar/#negocio",
+        "name": "Casa Cubo",
+        "url": "https://casacubo.com.ar/"
+      }
+    }
+    </script>
+  {% endif %}
+
 </head>
 
 <body>
