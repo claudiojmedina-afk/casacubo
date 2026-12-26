@@ -15,8 +15,8 @@ frequency: Semanal
 location: Casa Cubo
 price: ""
 image: https://ik.imagekit.io/fo8ajuwvyo/verano.jpeg?updatedAt=1796077954291
-excerpt: Abrimos nuevamente las puertas del taller para compartir un verano
-  lleno de arte, juegos, exploración y creatividad.
+excerpt: "Abrimos nuevamente las puertas del taller para compartir un verano
+  lleno de arte, juegos, exploración y creatividad. "
 instructors:
   - name: Karin
     role: profe
