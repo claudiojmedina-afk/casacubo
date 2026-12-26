@@ -29,6 +29,10 @@ Abrimos nuevamente las puertas del taller para compartir un verano lleno de arte
 
 
 
+💡 \*EXPLORATORIO | 10 a 14 años\*
+
+Martes y jueves de 16 a 18 h.
+
 Opciones de 1 o 2 días por semana.
 
 
