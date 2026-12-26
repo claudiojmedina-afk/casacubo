@@ -1,5 +1,5 @@
 ---
-title: Arte y Creatividad en Verano - Exploratorio
+title: Arte y Creatividad en Verano - 10 a 14 años
 slug: Actividades de Verano
 status: publicado
 categories: []
@@ -8,7 +8,7 @@ schedule:
   - day: Martes
     time: 16 a 18 h
   - day: Jueves
-    time: 10 a 18 h
+    time: 16 a 18 h
 frequency: Semanal
 location: Casa Cubo
 price: ""
